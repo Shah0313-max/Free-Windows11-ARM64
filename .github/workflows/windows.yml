@@ -1,25 +1,15 @@
 
-name: Windows 11 ARM64 - ZamTalk Test
-
-on:
-  workflow_dispatch:
-
-jobs:
-  windows:
-    runs-on: windows-11-arm
-    timeout-minutes: 30
-
-    steps:
-      - name: Check Windows
+      - name: Find ZamTalk installer link
         shell: pwsh
         run: |
-          Get-ComputerInfo |
-            Select-Object WindowsProductName, OsArchitecture
+          $html = Get-Content "ZamTalkPage.html" -Raw
 
-      - name: Download ZamTalk
-        shell: pwsh
-        run: |
-          $url = "https://zamtalk.com/download.php"
-          Invoke-WebRequest -Uri $url -OutFile "ZamTalkPage.html"
-          Write-Host "Official download page retrieved."
+          $links = [regex]::Matches(
+            $html,
+            'https?://[^"'' ]+\.exe(?:\?[^"'' ]*)?'
+          )
+
+          foreach ($link in $links) {
+            Write-Host $link.Value
+          }
           
