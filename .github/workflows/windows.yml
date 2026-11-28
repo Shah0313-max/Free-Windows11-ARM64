@@ -1,5 +1,4 @@
-
-      - name: Find ZamTalk installer link
+- name: Find ZamTalk installer link
         shell: pwsh
         run: |
           $html = Get-Content "ZamTalkPage.html" -Raw
